@@ -24,8 +24,8 @@ final class BootTest extends TestCase
         $this->assertArrayHasKey(CustomerServiceProvider::class, $this->app->getLoadedProviders());
     }
 
-    // Charakterisierung: Config, Views, Lang und Assets werden nur veröffentlicht; Config wird nicht zusammengeführt
-    public function test_publish_pfade_sind_registriert_und_config_nicht_zusammengefuehrt(): void
+    // Charakterisierung: Config, Views, Lang und Assets werden veröffentlicht; die Config wird seit #4264 zusätzlich zusammengeführt (AK3)
+    public function test_publish_pfade_sind_registriert_und_config_zusammengefuehrt(): void
     {
         $pfade = ServiceProvider::pathsToPublish(CustomerServiceProvider::class);
 
@@ -34,7 +34,7 @@ final class BootTest extends TestCase
         $this->assertContains(resource_path('views/layouts/customer.blade.php'), $pfade);
         $this->assertContains(resource_path('lang/vendor/customer'), $pfade);
         $this->assertContains(public_path('vendor/customer'), $pfade);
-        $this->assertNull(config('customer.hourly_rate'));
+        $this->assertSame('760', config('customer.hourly_rate'));
     }
 
     // Charakterisierung

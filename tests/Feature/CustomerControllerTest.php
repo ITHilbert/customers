@@ -87,12 +87,13 @@ final class CustomerControllerTest extends TestCase
             ->assertJsonPath('data.0.cname', 'Muster, Max');
     }
 
-    // Charakterisierung: ohne veröffentlichte Config sind die Vorgabewerte leer
-    public function test_create_rendert_formular_mit_leeren_vorgabewerten(): void
+    // AK3 (#4264): ohne veröffentlichte Config belegt das Formular die Vorlagewerte des Pakets vor
+    public function test_create_rendert_formular_mit_vorlagewerten_des_pakets(): void
     {
         $antwort = $this->anmelden()->get('/customer/create')->assertOk()->assertViewIs('customer::customer.create');
 
-        $this->assertNull($antwort->viewData('customer')->hourly_rate);
+        $this->assertEquals(760, $antwort->viewData('customer')->hourly_rate);
+        $this->assertEquals(1, $antwort->viewData('customer')->mileage_allowance);
     }
 
     // Charakterisierung: mit Config werden Stundensatz und Kilometergeld vorbelegt
