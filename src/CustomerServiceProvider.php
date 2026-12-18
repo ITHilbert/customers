@@ -8,6 +8,11 @@ use ITHilbert\Customer\App\Console\Commands\CustomerInstall;
 
 class CustomerServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/Config/config.php', 'customer');
+    }
+
     /**
      * Boot the application events.
      *

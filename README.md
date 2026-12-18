@@ -17,3 +17,10 @@ composer require ithilbert/customer
 
 ## Namespace
 `ITHilbert\Customer`
+
+## Konfiguration
+Das Paket bringt seine Standardwerte mit (`src/Config/config.php`, per `mergeConfigFrom` geladen). Ohne eigene `config/customer.php` belegt das Formular „Neuer Kunde“ Stundensatz (`hourly_rate`, Vorlage `760`) und Kilometergeld (`mileage_allowance`, Vorlage `1`) mit diesen Werten vor. Beide Felder sind Euro-Beträge (`input-euro`, Spalte `double(8,2)`); passende Werte trägt die App in ihrer eigenen Config ein, sie gehen vor:
+
+```bash
+php artisan vendor:publish --provider="ITHilbert\Customer\CustomerServiceProvider"
+```
